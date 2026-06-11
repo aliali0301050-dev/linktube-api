@@ -1,32 +1,20 @@
 const express = require('express');
-const { btchDownloader } = require('btch-downloader');
+const axios = require('axios');
 const app = express();
 
-// إعداد السيرفر لاستقبال طلبات التحميل
 app.get('/download', async (req, res) => {
-    const url = req.query.url;
-    
-    // التحقق من وجود الرابط
-    if (!url) {
-        return res.json({ error: "الرجاء إرسال رابط صحيح للتحميل" });
-    }
+    const videoUrl = req.query.url;
+    if (!videoUrl) return res.json({ error: "الرجاء إدخال رابط" });
 
-    // منع روابط يوتيوب لحماية التطبيق من الحظر
-    if (url.includes('youtube.com') || url.includes('youtu.be')) {
-        return res.json({ error: "عذراً، هذا التطبيق يدعم تيك توك، إنستغرام، فيسبوك وتويتر فقط." });
-    }
+    // رابط API مجاني وسريع وسهل (هذا مثال لمبدأ العمل)
+    const apiUrl = `https://api.douyin.wtf/api?url=${encodeURIComponent(videoUrl)}`;
 
     try {
-        // البدء بعملية التحميل الذكي
-        const data = await btchDownloader(url);
-        res.json(data);
-    } catch (e) {
-        res.json({ error: "فشل التحميل، يرجى التأكد من الرابط أو المحاولة لاحقاً." });
+        const response = await axios.get(apiUrl);
+        res.json(response.data);
+    } catch (error) {
+        res.json({ error: "فشل الاتصال بـ API التحميل" });
     }
 });
 
-// تشغيل السيرفر
-const PORT = process.env.PORT || 3000;
-app.listen(PORT, () => {
-    console.log(`السيرفر يعمل الآن على المنفذ: ${PORT}`);
-});
+app.listen(process.env.PORT || 3000, () => console.log('السيرفر يعمل...'));
