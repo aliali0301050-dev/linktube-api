@@ -1,13 +1,12 @@
 {
   "name": "linktube-api",
   "version": "1.0.0",
-  "description": "Media Extractor for LinkTube App",
   "main": "index.js",
   "scripts": {
     "start": "node index.js"
   },
   "dependencies": {
     "express": "^4.19.2",
-    "btch-downloader": "^1.0.0"
+    "axios": "^1.6.0"
   }
 }
